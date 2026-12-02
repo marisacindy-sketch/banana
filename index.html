@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+¨<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -476,7 +476,7 @@ async function callAI(prompt, maxTokens = 900) {
   const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", "Authorization": `Bearer ${GROQ_API_KEY}` },
-    body: JSON.stringify({ model: "llama-3.3-70b-versatile", max_tokens: maxTokens, messages: [{ role: "user", content: prompt }] })
+    body: JSON.stringify({ model: "openai/gpt-oss-120b", max_tokens: maxTokens, messages: [{ role: "user", content: prompt }] })
   });
   if (!r.ok) throw new Error(`API error ${r.status}`);
   const d = await r.json();
